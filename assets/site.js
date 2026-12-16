@@ -6,16 +6,23 @@ document.querySelectorAll('form.kit').forEach(function(f){
   ev.preventDefault();
   if(f.dataset.busy) return; f.dataset.busy='1';
   var b=f.querySelector('button'); if(b){b.disabled=true;b.dataset.t=b.textContent;b.textContent='One moment...'}
-  var L=f.dataset.lesson||'all', src=q('utm_source')||'direct', done=false;
+  var L=f.dataset.lesson||'all', FN=f.dataset.form||'rows_packs', src=q('utm_source')||'direct', done=false;
+  var em=((f.querySelector('[name=email_address]')||{}).value||'').trim();
   try{sessionStorage.setItem('yuro_lesson',L)}catch(e){}
-  function go(back){ if(done) return; done=true;
-   if(back){ if(window.gtag) gtag('event','returning_lead',{form:'rows_packs',lesson:L,source:src});
-     setTimeout(function(){location.href='/welcome-back/?l='+encodeURIComponent(L)},300); }
-   else { if(window.gtag) gtag('event','generate_lead',{form:'rows_packs',lesson:L,source:src});
+  function back(){
+   var u=f.dataset.back||('/welcome-back/?l='+encodeURIComponent(L));
+   if(f.dataset.tag){
+    var t=setTimeout(function(){location.href=u},2500);
+    fetch('/api/tag',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em,tag:f.dataset.tag})})
+     .catch(function(){}).then(function(){clearTimeout(t);location.href=u});
+   } else setTimeout(function(){location.href=u},300);
+  }
+  function go(isBack){ if(done) return; done=true;
+   if(isBack){ if(window.gtag) gtag('event','returning_lead',{form:FN,lesson:L,source:src}); back(); }
+   else { if(window.gtag) gtag('event','generate_lead',{form:FN,lesson:L,source:src});
      setTimeout(function(){HTMLFormElement.prototype.submit.call(f)},300); } }
-  var em=(f.querySelector('[name=email_address]')||{}).value||'';
   setTimeout(function(){go(false)},4000);
-  fetch('/api/check?email='+encodeURIComponent(em.trim()),{cache:'no-store'})
+  fetch('/api/check?email='+encodeURIComponent(em),{cache:'no-store'})
    .then(function(r){return r.json()}).then(function(d){go(d&&d.status==='active')})
    .catch(function(){go(false)});
  });

@@ -1,0 +1,21 @@
+// Cloudflare Pages Function: tags an already-confirmed subscriber with a lead-magnet tag and adds them to its form
+// (used when a returning subscriber asks for a new free guide, so no second sign-up is needed).
+// Only tags listed in TAGS can be applied, and only to subscribers who are already active.
+const TAGS = { outlook: 27452262 }; // lm-2027-outlook
+const FORMS = { outlook: 10341226 }; // "YURO Library · The 2027 Outlook" form
+const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+export async function onRequestPost({ request, env }) {
+  let body; try { body = await request.json(); } catch (e) { return J({ ok: false }, 400); }
+  const email = String(body.email || '').trim().toLowerCase(), tagId = TAGS[body.tag];
+  if (!tagId || email.length > 254 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return J({ ok: false }, 400);
+  if (!env.KIT_API_KEY) return J({ ok: false });
+  const H = { 'X-Kit-Api-Key': env.KIT_API_KEY, Accept: 'application/json', 'Content-Type': 'application/json' };
+  try {
+    const r = await fetch('https://api.kit.com/v4/subscribers?status=active&email_address=' + encodeURIComponent(email), { headers: H });
+    const sub = r.ok ? ((await r.json()).subscribers || [])[0] : null;
+    if (!sub) return J({ ok: false });
+    const t = await fetch(`https://api.kit.com/v4/tags/${tagId}/subscribers/${sub.id}`, { method: 'POST', headers: H, body: '{}' });
+    const f = FORMS[body.tag] ? await fetch(`https://api.kit.com/v4/forms/${FORMS[body.tag]}/subscribers/${sub.id}`, { method: 'POST', headers: H, body: '{}' }) : { ok: true };
+    return J({ ok: t.ok && f.ok });
+  } catch (e) { return J({ ok: false }); }
+}
