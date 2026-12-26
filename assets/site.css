@@ -1,10 +1,11 @@
+@font-face{font-family:Instrument;font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url(/assets/fonts/instrument.woff2) format('woff2')}
 @font-face{font-family:Lexend;font-weight:400;font-display:swap;src:url(/assets/fonts/lexend-400.woff2) format('woff2')}
 @font-face{font-family:Lexend;font-weight:600;font-display:swap;src:url(/assets/fonts/lexend-600.woff2) format('woff2')}
 @font-face{font-family:Lexend;font-weight:800;font-display:swap;src:url(/assets/fonts/lexend-800.woff2) format('woff2')}
 @font-face{font-family:'DM Serif Display';font-weight:400;font-display:swap;src:url(/assets/fonts/dmserif-400.woff2) format('woff2')}
-:root{--ink:#2B2233;--body:#5E5466;--muted:#8A8193;--bg:#FFF9F3;--coral:#FF6B4A;--coralD:#E8553A;--peach:#FFE9DF;--mint:#DFF3EA;--lav:#E7E6FF;--butter:#FFF1C9;--green:#1F6B4A;--cream:#FBF6EA;--line:#F1E7DD}
+:root{--ink:#0F1A3C;--body:#3F4A72;--muted:#5D678A;--bg:#F6F3EA;--coral:#1D45CF;--coralD:#1637AB;--peach:#DDE6FF;--mint:#CFE7F5;--lav:#FFE0A8;--butter:#F5D2AE;--green:#1F6B4A;--cream:#FBF6EA;--line:#DFDACB;--gold:#FFB83D}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Lexend,system-ui,sans-serif;line-height:1.55;font-size:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Instrument,Arial,sans-serif;font-stretch:80%;line-height:1.5;font-size:18px;overflow-x:clip}
 a{color:var(--coralD)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
@@ -69,3 +70,20 @@ section{padding:44px 0}
 .prose{max-width:720px;margin:0 auto}.prose h1{text-align:left;margin-left:0;font-size:44px}
 footer{padding:26px 0 34px;font-size:11px;color:var(--muted);border-top:1px solid var(--line);margin-top:40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--muted)}
+
+/* Studio look, 26 Dec 2026 */
+.ws{font-family:Lexend,sans-serif;font-stretch:100%}
+h1,h2,h3{font-stretch:76%;font-weight:600}h1{font-size:clamp(44px,7.4vw,92px)!important;line-height:.98;letter-spacing:-.025em}h2{font-size:clamp(34px,4.6vw,56px);line-height:1;letter-spacing:-.02em}h3,.cd h3{font-size:23px;line-height:1.15}.lc h3,.dl h3{font-size:20px}
+.top,.hero,.lh,.ol{color:#fff;background:#1D45CF;box-shadow:0 0 0 100vmax #1D45CF;clip-path:inset(0 -100vmax)}
+.top{padding:16px 0;gap:34px}.logo{color:#fff;font-size:28px;font-weight:700;letter-spacing:-.02em}.logo span{display:none}.links{margin-right:auto;gap:26px}.links a{color:#fff;font-size:18px;font-weight:500}.links a:hover{color:var(--gold)}
+.cta,.hero .btn,.ol .btn,.hero .pf button,.ol .pf button{background:var(--gold);color:#0F1A3C}.cta{font-size:17px;padding:11px 20px}.cta:hover,.hero .btn:hover,.ol .btn:hover,.hero .pf button:hover,.ol .pf button:hover{background:#ffc965;color:#0F1A3C}
+.hero{padding:40px 0 64px;margin-bottom:28px}.lh{padding:40px 0 130px}.lh+.lesson{margin-top:-100px;position:relative}.ol{padding:40px 0 72px!important;margin-bottom:20px}.ol h1{font-size:clamp(42px,6vw,76px)!important}
+.hero em,.ol em,.lh em{color:inherit}.sub{font-size:clamp(18px,1.9vw,21px)}:is(.hero,.lh,.ol) :is(.sub,.trust,.trust b,.pfx,.fine,.fine a){color:#E3E9FF}.trust,.pfx{font-size:17px}.fine{font-size:15px}
+.badge,.chip{background:none;color:#fff;padding:0;font-size:19px;font-weight:600}
+.pf{box-shadow:0 12px 30px rgba(6,16,70,.22)}.pf input[type=email]{font-size:18px}.pf button,.btn{font-size:18px}.pfx input[type=text]{border:0;color:var(--ink);font-size:17px}.check input{accent-color:var(--gold)}
+.cd{border-radius:18px}.cd .ic{display:none}.cd h3{margin-top:0}.cd p,.steps p{font-size:17px}.lc,.dl,.side,.band{border-radius:20px;box-shadow:none}.lc .n,.dl .n,.steps b{font-size:16px;font-weight:600}.lc .w{font-size:16px}.dl a.get{font-size:16px}
+.video{border-radius:20px;background:#0E1B3D}.side{box-shadow:0 14px 40px rgba(6,16,70,.16)}.side .pfx{color:var(--body)}.band{background:#0E1B3D;color:#fff;padding:clamp(40px,6vw,72px) 28px}.band :is(.sub,.pfx,.fine,.fine a){color:#D5DDF7}.band .btn,.band .pf button{background:var(--gold);color:#0F1A3C}.band .steps{color:#0F1A3C}.band .steps b{color:#0F1A3C}
+.nav a{font-size:17px}.prose h1{font-size:clamp(40px,6vw,68px)!important}footer{font-size:16px}
+:is(a,button,input):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:820px){.top{justify-content:space-between}}
+.hero,.lh,.ol{margin-top:-1px;position:relative}
