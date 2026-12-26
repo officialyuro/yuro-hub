@@ -31,6 +31,7 @@ h2{font-size:clamp(40px,5.6vw,72px)}h3{font-size:25px;line-height:1.12;font-weig
 .ring{animation:sw 1.8s ease-out}@keyframes sw{0%{transform:rotate(0)}12%{transform:rotate(9deg)}30%{transform:rotate(-7deg)}48%{transform:rotate(5deg)}66%{transform:rotate(-3deg)}84%{transform:rotate(1.4deg)}100%{transform:rotate(0)}}
 .say{padding-top:calc(var(--bw)*1.12 + clamp(24px,4vw,40px));text-align:center;display:grid;justify-items:center;gap:18px;position:relative}
 .say h1{font-size:clamp(56px,min(10vw,15vh),136px)}.say p{max-width:33em;font-size:clamp(19px,1.8vw,23px);line-height:1.4;color:#dfe6ff}
+.say{pointer-events:none}.say h1,.say p,.say .go{pointer-events:auto}.say p{text-wrap:balance}
 .go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .idx{margin-top:clamp(34px,4.5vw,60px);background:var(--deep)}.idx .w{display:grid;grid-template-columns:1.2fr repeat(3,1fr);align-items:center;padding-block:20px;gap:12px}
 .idx dt{color:#b9c6f5}.idx dd{font-size:clamp(27px,3vw,38px);font-weight:600;line-height:1.1}.idx dd::before{content:"";display:inline-block;border:8px solid transparent;border-top:0;border-bottom:12px solid #4DE3A0;margin-right:9px;vertical-align:.12em}
