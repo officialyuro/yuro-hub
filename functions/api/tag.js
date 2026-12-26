@@ -1,8 +1,8 @@
 // Cloudflare Pages Function: tags an already-confirmed subscriber with a lead-magnet tag and adds them to its form
 // (used when a returning subscriber asks for a new free guide, so no second sign-up is needed).
 // Only tags listed in TAGS can be applied, and only to subscribers who are already active.
-const TAGS = { outlook: 27452262, survival: 27890280, portfolios: 27890292 }; // lm-2027-outlook, lm-ai-survival, lm-2027-portfolios
-const FORMS = { outlook: 10341226, survival: 10386281, portfolios: 10386292 }; // "YURO Library · The 2027 Outlook" form, 9 Model Portfolios form
+const TAGS = { outlook: 27452262, survival: 27890280, portfolios: 27890292, stack: 27890406 }; // lm-2027-outlook, lm-ai-survival, lm-2027-portfolios
+const FORMS = { outlook: 10341226, survival: 10386281, portfolios: 10386292, stack: 10386321 }; // "YURO Library · The 2027 Outlook" form, 9 Model Portfolios form
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 export async function onRequestPost({ request, env }) {
   let body; try { body = await request.json(); } catch (e) { return J({ ok: false }, 400); }
