@@ -11,11 +11,12 @@ document.querySelectorAll('form.kit').forEach(function(f){
   try{sessionStorage.setItem('yuro_lesson',L)}catch(e){}
   function back(){
    var u=f.dataset.back||('/welcome-back/?l='+encodeURIComponent(L));
-   if(f.dataset.tag){
+   var v=function(n){var e=f.querySelector('[name="fields['+n+']"]');return e?(e.type==='checkbox'?(e.checked?e.value:''):e.value.trim()):''};
+   {
     var t=setTimeout(function(){location.href=u},2500);
-    fetch('/api/tag',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em,tag:f.dataset.tag})})
+    fetch('/api/tag',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em,tag:f.dataset.tag||'',first:v('first_name'),last:v('last_name'),updates:v('updates')})})
      .catch(function(){}).then(function(){clearTimeout(t);location.href=u});
-   } else setTimeout(function(){location.href=u},300);
+   }
   }
   function go(isBack){ if(done) return; done=true;
    if(isBack){ if(window.gtag) gtag('event','returning_lead',{form:FN,lesson:L,source:src}); back(); }
