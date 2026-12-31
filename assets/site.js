@@ -30,4 +30,13 @@ document.querySelectorAll('form.kit').forEach(function(f){
 });
 document.querySelectorAll('a[data-pack]').forEach(function(a){a.addEventListener('click',function(){
  if(window.gtag){gtag('event','file_download',{file_name:a.getAttribute('href'),lesson:a.dataset.pack})}})});
+// Count link clicks: shows in Google Analytics as the event "select_content" (Content type = where, Content ID = what).
+document.addEventListener('click',function(ev){
+ var a=ev.target.closest&&ev.target.closest('a[href],#bell,input[name=pick]'); if(!a||!window.gtag) return;
+ var h=a.getAttribute('href')||'', sec=a.closest('[id]:not(a):not(button):not(input)');
+ var where=a.id==='bell'?'bell':a.name==='pick'?'guide_choice':(/^https?:/.test(h)&&!/yurohq\.com/.test(h))?'outbound_link':(sec&&sec.id)||(a.closest('nav')?'nav':a.closest('footer')?'footer':a.closest('header')?'top':'page');
+ var what=a.id==='bell'?'rang the bell':a.name==='pick'?a.id.replace('w-',''):((a.getAttribute('aria-label')||a.textContent||'').replace(/\s+/g,' ').trim().slice(0,80)||h);
+ if(h.charAt(0)==='/') what=h.split('?')[0]+' '+what.replace(/^(\d+)(?=\D)/,'$1. ');
+ gtag('event','select_content',{content_type:where,content_id:what,link_text:what,link_url:h.split('?')[0]});
+},true);
 })();
